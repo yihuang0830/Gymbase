@@ -87,7 +87,7 @@ export function getProgressData(sessions, exerciseName, days = null) {
     .filter((s) => !cutoff || new Date(s.date) >= cutoff)
     .forEach((session) => {
       const exercise = session.exercises.find((e) => e.name === exerciseName)
-      if (!exercise || exercise.weight <= 0) return
+      if (!exercise || exercise.weight === 0) return
       const weightKg = toKg(exercise.weight, exercise.unit)
       if (!dataByDate[session.date] || dataByDate[session.date].weightKg < weightKg) {
         dataByDate[session.date] = { weightKg, feeling: exercise.feeling ?? null, position: exercise.position ?? null }

@@ -230,6 +230,105 @@ button { cursor: pointer; font: inherit; }
 .session-card-date { font-size: 13px; color: var(--soft); white-space: nowrap; }
 .session-card-mid { flex: 1; color: var(--muted); font-size: 12px; display: flex; gap: 10px; }
 
+/* ─── Progress Body Map ──────────────────────────────────────── */
+.body-map-container {
+  position: relative;
+  width: min(300px, 88%);
+  aspect-ratio: 220 / 460;
+  margin: 8px auto 0;
+}
+
+.body-map-svg {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+
+.mg-bubble--placed {
+  width: 58px;
+  height: 58px;
+  font-size: 12px;
+  position: absolute;
+  transform: translate(-50%, -50%);
+}
+
+/* ─── Progress Bubble Navigation ────────────────────────────── */
+.bubble-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 0 24px;
+}
+
+.mg-bubble-grid {
+  justify-content: center;
+  padding-top: 32px;
+}
+
+.mg-bubble {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid var(--mg-color);
+  background: transparent;
+  color: var(--mg-color);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mg-bubble:hover { background: var(--mg-color); color: #fff; }
+
+.ex-bubble {
+  padding: 7px 18px;
+  border-radius: 20px;
+  border: 1.5px solid var(--mg-color);
+  background: transparent;
+  color: var(--mg-color);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ex-bubble:hover { background: var(--mg-color); color: #fff; }
+
+.bubble-nav-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.bubble-back {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 6px;
+  padding: 4px 10px;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  transition: color 0.12s, border-color 0.12s;
+}
+
+.bubble-back:hover { color: var(--text); border-color: var(--soft); }
+
+.bubble-nav-label {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.bubble-empty {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 20px;
+}
+
 /* ─── Filter / Range tabs ────────────────────────────────────── */
 .filter-tabs, .range-tabs {
   display: flex;
@@ -317,7 +416,79 @@ button { cursor: pointer; font: inherit; }
 .exercise-custom-input:focus { outline: none; }
 
 /* ─── Weight row ─────────────────────────────────────────────── */
-.weight-row { display: flex; gap: 10px; align-items: center; }
+.weight-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+/* ─── Plate calculator ───────────────────────────────────────── */
+.calc-toggle-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  border-radius: 5px;
+  padding: 3px 8px;
+  font-size: 15px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.12s, border-color 0.12s, background 0.12s;
+  margin-left: auto;
+}
+.calc-toggle-btn:hover, .calc-toggle-btn.active {
+  color: var(--text);
+  border-color: var(--soft);
+  background: var(--surface);
+}
+
+.plate-calc {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  flex-wrap: wrap;
+}
+
+.plate-calc-bar {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.plate-calc-input {
+  width: 68px;
+  font-size: 14px;
+  text-align: center;
+}
+
+.plate-calc-unit {
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.plate-calc-result {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.plate-calc-apply {
+  margin-left: auto;
+  background: var(--soft);
+  border: none;
+  color: var(--bg);
+  border-radius: 5px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.12s;
+}
+.plate-calc-apply:disabled { opacity: 0.35; cursor: default; }
+.plate-calc-apply:not(:disabled):hover { opacity: 0.8; }
 
 .set-input {
   background: transparent;
@@ -396,6 +567,45 @@ button { cursor: pointer; font: inherit; }
   font-weight: 600;
   color: var(--text);
   letter-spacing: -0.02em;
+}
+
+.exercise-weight-btn {
+  margin-left: auto;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  transition: background 0.12s, color 0.12s;
+}
+
+.exercise-weight-btn:hover {
+  background: color-mix(in srgb, var(--mg-color) 15%, transparent);
+  color: var(--mg-color);
+}
+
+.exercise-weight-edit {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.weight-input--inline {
+  width: 72px;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 2px 6px;
+  text-align: right;
+}
+
+.weight-unit-static {
+  font-size: 13px;
+  color: var(--muted);
 }
 
 /* ─── Buttons ─────────────────────────────────────────────────── */

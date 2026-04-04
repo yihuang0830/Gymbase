@@ -47,7 +47,7 @@ export default function NewSession() {
 
   function handleFinish() {
     const validExercises = exercises
-      .filter((ex) => ex.name.trim() && ex.weight > 0)
+      .filter((ex) => ex.name.trim() && ex.weight !== 0)
       .map((ex, i) => ({ ...ex, position: i + 1 }))
 
     if (!validExercises.length) return
@@ -65,7 +65,7 @@ export default function NewSession() {
   }
 
   const color = MUSCLE_GROUP_COLORS[muscleGroup]
-  const canFinish = exercises.some((ex) => ex.name.trim() && ex.weight > 0)
+  const canFinish = exercises.some((ex) => ex.name.trim() && ex.weight !== 0)
 
   return (
     <div className="page">
